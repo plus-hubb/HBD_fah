@@ -213,6 +213,46 @@
   .letter p+p{margin-top:12px}
   .letter .big{font-size:clamp(22px,6vw,30px);font-weight:700;color:var(--pink-d);margin-top:16px;display:block}
 
+  /* ---------- slide 6 : song card ---------- */
+  .song-card{
+    display:flex;gap:clamp(14px,4vw,28px);align-items:stretch;width:100%;max-width:560px;
+    background:#724a47;color:#fff;border-radius:16px;padding:clamp(14px,4vw,34px);
+    text-decoration:none;text-align:left;box-shadow:0 18px 44px rgba(0,0,0,.5);
+    font-family:'Mali','Sarabun',system-ui,sans-serif;position:relative;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .song-card:hover{transform:translateY(-3px);box-shadow:0 24px 52px rgba(0,0,0,.55)}
+  .song-card .cover{
+    flex:0 0 42%;aspect-ratio:1;border-radius:6px;background:#3a2523 url('cover.png') center/cover no-repeat;
+    box-shadow:0 10px 26px rgba(0,0,0,.45);align-self:center;
+  }
+  .song-card .info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding-top:clamp(6px,3vw,24px)}
+  .song-card .name{font-size:clamp(20px,5.6vw,30px);font-weight:700;line-height:1.15;word-break:break-word}
+  .song-card .artist-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .song-card .badge{
+    font-size:11px;font-weight:700;background:#fff;color:#1b1b1b;border-radius:4px;padding:2px 6px;
+    border-left:6px solid #5a2f2c;
+  }
+  .song-card .artist{font-size:clamp(15px,4vw,19px);font-weight:600;color:#f1c3c0}
+  .song-card .save{display:flex;align-items:center;gap:10px;font-size:clamp(13px,3.6vw,16px);font-weight:600;margin-top:4px}
+  .song-card .save svg{flex:none;width:26px;height:26px}
+  .song-card .logo{position:absolute;top:clamp(12px,3.5vw,28px);right:clamp(12px,3.5vw,28px);width:clamp(26px,7vw,34px);height:clamp(26px,7vw,34px)}
+  .song-card .more{position:absolute;right:calc(clamp(14px,4vw,34px) + 66px);bottom:clamp(26px,5vw,44px);font-size:24px;letter-spacing:2px;line-height:0;font-weight:700}
+  .song-card .play{
+    position:absolute;right:clamp(14px,4vw,34px);bottom:clamp(14px,4vw,34px);
+    width:clamp(46px,12vw,58px);height:clamp(46px,12vw,58px);border-radius:50%;background:#fff;
+    display:flex;align-items:center;justify-content:center;transition:transform .15s;
+  }
+  .song-card:hover .play{transform:scale(1.08)}
+  .song-card .play svg{width:46%;height:46%;margin-left:6%}
+  .song-card .more{bottom:calc(clamp(14px,4vw,34px) + clamp(46px,12vw,58px) / 2 - 4px)}
+  .song-hint{font-size:clamp(14px,3.8vw,17px)}
+  @media (max-width:460px){
+    .song-card{padding-bottom:78px}
+    .song-card .cover{align-self:flex-start}
+    .song-card .info{padding-top:clamp(6px,3vw,24px);justify-content:flex-start}
+  }
+
   /* ---------- nav ---------- */
   #nav{
     position:fixed;left:0;right:0;bottom:0;z-index:10;
@@ -430,6 +470,28 @@
         <span class="big pop" style="--d:7">สุขสันต์วันเกิดนะคนเก่ง</span>
       </div>
       <div class="balloon-row hearts pop" style="--d:8"><span class="hicon"></span><span class="hicon"></span><span class="hicon"></span></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide" data-night="0">
+    <div class="content">
+      <h1 class="title pop" style="--d:0">เพลงนี้ให้พี่ฟ้านะครับ</h1>
+      <a class="song-card pop" style="--d:1" href="https://open.spotify.com/track/79yQQnouyRz6n9TEKxbHM5" target="_blank" rel="noopener" aria-label="เล่นเพลง Extraordinary ของ Anatomy Rabbit บน Spotify">
+        <div class="cover" role="img" aria-label="ปกเพลง Extraordinary"></div>
+        <div class="info">
+          <div class="name">Extraordinary</div>
+          <div class="artist-row"><span class="badge">Preview</span><span class="artist">Anatomy Rabbit</span></div>
+          <div class="save">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.2"/><path d="M12 7v10M7 12h10"/></svg>
+            <span>Save on Spotify</span>
+          </div>
+        </div>
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><g fill="none" stroke="#724a47" stroke-linecap="round"><path d="M5.2 9.2c4.2-1.2 9-.9 13.2 1.4" stroke-width="2.1"/><path d="M5.9 12.6c3.6-1 7.6-.7 11.2 1.2" stroke-width="1.8"/><path d="M6.6 15.7c3-.8 6.1-.5 9.1.9" stroke-width="1.5"/></g></svg>
+        <span class="more" aria-hidden="true">...</span>
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2.8v18.4a1 1 0 0 0 1.5.9l15-9.2a1 1 0 0 0 0-1.8L6.5 1.9A1 1 0 0 0 5 2.8z" fill="#1a1a1a"/></svg></span>
+      </a>
+      <p class="sub song-hint pop" style="--d:2">กดปุ่มเล่นเพื่อไปฟังเพลงนี้บน Spotify</p>
     </div>
   </section>
 
