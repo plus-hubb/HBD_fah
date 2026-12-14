@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday พี่ฟ้า 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ff8fb8; --pink-d:#f0609a; --pink-l:#ffe0ec; --cream:#fff6ef;
+    --plum:#6b2e5b; --gold:#ffc83d; --sky:#8fd3ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden}
+  body{
+    font-family:'Mali','Sarabun','Noto Sans Thai',system-ui,sans-serif;
+    color:var(--plum);
+    background:linear-gradient(160deg,#ffe3ef 0%,#ffd1e3 45%,#e6d4ff 100%);
+    transition:background .8s ease,color .8s ease;
+  }
+  body.night{
+    background:linear-gradient(170deg,#2a1450 0%,#4a1d6b 55%,#7a2a72 100%);
+    color:#fff;
+  }
+
+  /* ---------- background hearts ---------- */
+  #hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  #hearts span{
+    position:absolute;bottom:-40px;opacity:.0;
+    animation:floatUp linear forwards;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0);opacity:0}
+    10%{opacity:.7}
+    100%{transform:translateY(-110vh) rotate(40deg);opacity:0}
+  }
+
+  canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+  /* ---------- slides ---------- */
+  #stage{position:fixed;inset:0;z-index:2}
+  .slide{
+    position:absolute;inset:0;display:flex;
+    padding:18px 16px calc(104px + env(safe-area-inset-bottom));
+    overflow-y:auto;overflow-x:hidden;
+    opacity:0;visibility:hidden;transform:translateX(40px) scale(.98);
+    transition:opacity .6s ease,transform .6s ease,visibility 0s .6s;
+  }
+  .slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease,transform .6s ease}
+  .slide.before{transform:translateX(-40px) scale(.98)}
+  .content{
+    margin:auto;width:100%;max-width:560px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+  }
+
+  h1,h2{line-height:1.25}
+  .title{font-size:clamp(26px,6.5vw,40px);font-weight:700}
+  .sub{font-size:clamp(16px,4.2vw,22px)}
+
+  /* pop-in animation for children */
+  .pop{opacity:0}
+  .slide.active .pop{animation:pop .7s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:calc(var(--d,0) * .18s + .25s)}
+  @keyframes pop{
+    0%{opacity:0;transform:translateY(24px) scale(.85)}
+    100%{opacity:1;transform:none}
+  }
+
+  /* ---------- slide 1 ---------- */
+  .date-card{
+    background:#fff;border-radius:28px;padding:22px 34px 20px;
+    box-shadow:0 14px 40px rgba(240,96,154,.28);
+    border:4px solid var(--pink);position:relative;min-width:230px;
+  }
+  .date-card::before,.date-card::after{
+    content:"";position:absolute;top:-16px;width:14px;height:30px;border-radius:8px;background:var(--pink-d);
+  }
+  .date-card::before{left:34px}.date-card::after{right:34px}
+  .date-card .lead{font-size:clamp(16px,4.2vw,20px)}
+  .date-card .day{font-size:clamp(76px,22vw,120px);font-weight:700;color:var(--pink-d);line-height:1}
+  .date-card .month{font-size:clamp(22px,6vw,32px);font-weight:700}
+  .date-card .th{font-size:14px;opacity:.7;margin-top:4px}
+  .balloon-row{font-size:clamp(34px,10vw,52px);display:flex;gap:10px}
+  .balloon-row span{display:inline-block;animation:bob 3s ease-in-out infinite}
+  .balloon-row span:nth-child(2){animation-delay:.5s}
+  .balloon-row span:nth-child(3){animation-delay:1s}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+
+  /* ---------- slide 2 ---------- */
+  .wishes{list-style:none;display:flex;flex-direction:column;gap:12px;width:100%}
+  .wishes li{
+    background:rgba(255,255,255,.85);border-radius:20px;padding:14px 16px;
+    text-align:left;display:flex;gap:12px;align-items:center;
+    box-shadow:0 6px 18px rgba(240,96,154,.18);border:2px dashed var(--pink);
+    font-size:clamp(16px,4.3vw,20px);line-height:1.5;
+  }
+  .wishes li i{font-style:normal;font-size:30px;flex:none}
+
+  /* ---------- slide 3 ---------- */
+  .cake-wrap{width:100%;max-width:440px}
+  .cake-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+  .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .5s ease-in-out infinite alternate}
+  .flame:nth-of-type(2){animation-delay:.15s}.flame:nth-of-type(3){animation-delay:.3s}
+  @keyframes flicker{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.12) rotate(3deg)}}
+  .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.6s ease-in-out infinite}
+  .sway.b{animation-delay:1.2s}.sway.c{animation-delay:2.2s}
+  @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+  .hint{font-size:14px;opacity:.8}
+
+  /* ---------- slide 4 : gift ---------- */
+  .gift-stage{position:relative;width:min(280px,74vw);height:min(300px,80vw);margin:0 auto}
+  .gift{position:absolute;left:50%;bottom:0;width:190px;height:170px;transform:translateX(-50%) scale(var(--gs,1));cursor:pointer;transform-origin:50% 100%}
+  .gift.shake{animation:shake 1.6s ease-in-out infinite}
+  @keyframes shake{
+    0%,60%,100%{transform:translateX(-50%) rotate(0)}
+    65%{transform:translateX(-50%) rotate(-5deg)}
+    70%{transform:translateX(-50%) rotate(5deg)}
+    75%{transform:translateX(-50%) rotate(-4deg)}
+    80%{transform:translateX(-50%) rotate(4deg)}
+    85%{transform:translateX(-50%) rotate(0)}
+  }
+  .gift .body{
+    position:absolute;bottom:0;left:8px;right:8px;height:120px;border-radius:0 0 16px 16px;
+    background:linear-gradient(180deg,#ff7aa8,#f0609a);box-shadow:0 10px 24px rgba(240,96,154,.4);overflow:hidden;
+  }
+  .gift .body::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:30px;transform:translateX(-50%);background:linear-gradient(90deg,#ffe27a,#ffc83d,#ffe27a)}
+  .gift .glow{
+    position:absolute;left:8px;right:8px;bottom:112px;height:30px;border-radius:50%;
+    background:radial-gradient(ellipse,#fff7c2,#ffc83d 55%,transparent 72%);opacity:0;transition:opacity .5s .2s;z-index:1
+  }
+  .gift .lid{
+    position:absolute;left:0;right:0;bottom:112px;height:50px;border-radius:14px;
+    background:linear-gradient(180deg,#ff95b8,#f0609a);box-shadow:0 6px 14px rgba(0,0,0,.15);
+    transition:transform .8s cubic-bezier(.3,1.6,.5,1),opacity .8s;z-index:3;
+  }
+  .gift .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:30px;transform:translateX(-50%);background:linear-gradient(90deg,#ffe27a,#ffc83d,#ffe27a)}
+  .gift .bow{position:absolute;left:50%;top:-34px;transform:translateX(-50%);font-size:46px;line-height:1}
+  .gift.open .lid{transform:translate(70px,-110px) rotate(28deg);opacity:0}
+  .gift.open .glow{opacity:1}
+  .gift.open{animation:none}
+  .treasure{
+    position:absolute;left:50%;bottom:105px;transform:translateX(-50%) scale(0);
+    font-size:46px;white-space:nowrap;z-index:2;transition:transform .8s cubic-bezier(.2,1.6,.4,1) .3s;
+    filter:drop-shadow(0 0 12px rgba(255,200,61,.9));
+  }
+  .gift.open .treasure{transform:translateX(-50%) scale(1)}
+  #rain{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+  #rain span{position:absolute;top:-50px;animation:fall linear forwards;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+  @keyframes fall{
+    to{transform:translateY(112vh) rotate(var(--r,360deg))}
+  }
+  .gift-msg{min-height:60px;font-size:clamp(17px,4.6vw,22px);font-weight:600}
+  .gift-msg b{color:var(--pink-d)}
+
+  /* ---------- slide 5 ---------- */
+  .letter{
+    background:rgba(255,255,255,.88);border-radius:26px;padding:22px 20px;
+    box-shadow:0 14px 40px rgba(240,96,154,.25);border:3px solid var(--pink);
+    font-size:clamp(16px,4.3vw,20px);line-height:1.85;
+  }
+  .letter p+p{margin-top:12px}
+  .letter .big{font-size:clamp(22px,6vw,30px);font-weight:700;color:var(--pink-d);margin-top:16px;display:block}
+
+  /* ---------- nav ---------- */
+  #nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:10;
+    padding:10px 16px calc(14px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;
+  }
+  #dots{display:flex;gap:8px}
+  #dots i{width:10px;height:10px;border-radius:50%;background:rgba(240,96,154,.3);transition:all .3s}
+  body.night #dots i{background:rgba(255,255,255,.35)}
+  #dots i.on{width:26px;border-radius:6px;background:var(--pink-d)}
+  .btns{display:flex;gap:12px;pointer-events:auto}
+  button{
+    font-family:inherit;font-size:clamp(16px,4.3vw,19px);font-weight:700;cursor:pointer;
+    border:none;border-radius:999px;padding:13px 26px;min-height:48px;
+    transition:transform .15s,box-shadow .15s,opacity .3s;
+  }
+  button:active{transform:scale(.95)}
+  #next{background:linear-gradient(135deg,#ff8fb8,#f0609a);color:#fff;box-shadow:0 8px 20px rgba(240,96,154,.45)}
+  #prev{background:#fff;color:var(--pink-d);box-shadow:0 6px 16px rgba(0,0,0,.12)}
+  #prev[hidden]{display:none}
+  #music{
+    position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:11;
+    width:48px;height:48px;padding:0;font-size:22px;background:rgba(255,255,255,.9);
+    box-shadow:0 4px 14px rgba(0,0,0,.15);
+  }
+  #music.on{animation:spin 6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  @media (max-height:560px){
+    .slide{padding-bottom:96px}
+    .date-card .day{font-size:64px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+
+<div id="hearts"></div>
+<canvas id="fx"></canvas>
+<div id="rain"></div>
+<button id="music" aria-label="เปิด/ปิดเพลง" title="เปิด/ปิดเพลง">🎵</button>
+
+<main id="stage">
+
+  <!-- 1 -->
+  <section class="slide active" data-night="0">
+    <div class="content">
+      <div class="balloon-row pop" style="--d:0"><span>🎈</span><span>🎀</span><span>🎈</span></div>
+      <div class="date-card pop" style="--d:1">
+        <div class="lead">วันนี้เป็นวันที่</div>
+        <div class="day">15</div>
+        <div class="month">ธันวาคม 2026</div>
+        <div class="th">(15/12/2569)</div>
+      </div>
+      <p class="sub pop" style="--d:2">มีอะไรพิเศษรออยู่นะ… 💌<br>กดปุ่มด้านล่างเพื่อไปต่อเลย</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" data-night="0">
+    <div class="content">
+      <h1 class="title pop" style="--d:0">สุขสันต์วันเกิดนะครับ<br>พี่ฟ้า 🎉</h1>
+      <ul class="wishes">
+        <li class="pop" style="--d:1"><i>💪</i><span>ขอให้สุขภาพพี่แข็งแรงขึ้นทุก ๆ วัน</span></li>
+        <li class="pop" style="--d:2"><i>💰</i><span>ขอให้เงินไม่ขาดสาย</span></li>
+        <li class="pop" style="--d:3"><i>🤗</i><span>ขอให้ทุกคนใจดีกับพี่</span></li>
+        <li class="pop" style="--d:4"><i>😊</i><span>ขอให้เรื่องที่เข้ามาในชีวิตพี่ ทำให้พี่ยิ้มมากกว่าร้องไห้</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" data-night="1" id="cakeSlide">
+    <div class="content">
+      <h1 class="title pop" style="--d:0">Happy Birthday! 🎂</h1>
+      <div class="cake-wrap pop" style="--d:1">
+        <svg viewBox="0 0 360 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="เค้กวันเกิดและดอกไม้">
+          <defs>
+            <g id="flower">
+              <g fill="#ff9ec4">
+                <ellipse cx="0" cy="-17" rx="10" ry="15"/>
+                <ellipse cx="0" cy="-17" rx="10" ry="15" transform="rotate(72)"/>
+                <ellipse cx="0" cy="-17" rx="10" ry="15" transform="rotate(144)"/>
+                <ellipse cx="0" cy="-17" rx="10" ry="15" transform="rotate(216)"/>
+                <ellipse cx="0" cy="-17" rx="10" ry="15" transform="rotate(288)"/>
+              </g>
+              <circle r="10" fill="#ffd54a"/>
+              <circle r="4" fill="#ffb300"/>
+            </g>
+            <g id="flower2">
+              <g fill="#fff">
+                <ellipse cx="0" cy="-16" rx="8" ry="14"/>
+                <ellipse cx="0" cy="-16" rx="8" ry="14" transform="rotate(60)"/>
+                <ellipse cx="0" cy="-16" rx="8" ry="14" transform="rotate(120)"/>
+                <ellipse cx="0" cy="-16" rx="8" ry="14" transform="rotate(180)"/>
+                <ellipse cx="0" cy="-16" rx="8" ry="14" transform="rotate(240)"/>
+                <ellipse cx="0" cy="-16" rx="8" ry="14" transform="rotate(300)"/>
+              </g>
+              <circle r="8" fill="#ff8fb8"/>
+            </g>
+            <linearGradient id="l1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3cf"/><stop offset="1" stop-color="#ff86b1"/></linearGradient>
+            <linearGradient id="l2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0d9"/><stop offset="1" stop-color="#ffdcae"/></linearGradient>
+            <linearGradient id="l3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c4ff"/><stop offset="1" stop-color="#b79cff"/></linearGradient>
+          </defs>
+
+          <!-- flowers left & right (stems) -->
+          <g stroke="#5fbf7a" stroke-width="5" stroke-linecap="round" fill="none">
+            <path d="M40 318 C40 270 36 240 34 205"/>
+            <path d="M72 318 C72 280 80 250 84 225"/>
+            <path d="M320 318 C320 270 324 240 326 205"/>
+            <path d="M288 318 C288 280 280 250 276 225"/>
+          </g>
+          <g fill="#7fd694">
+            <ellipse cx="52" cy="270" rx="16" ry="7" transform="rotate(-30 52 270)"/>
+            <ellipse cx="308" cy="270" rx="16" ry="7" transform="rotate(30 308 270)"/>
+          </g>
+          <g class="sway"><use href="#flower" x="34" y="195"/></g>
+          <g class="sway b"><use href="#flower2" x="84" y="215" transform="translate(0 0)"/></g>
+          <g class="sway c"><use href="#flower" x="326" y="195"/></g>
+          <g class="sway b"><use href="#flower2" x="276" y="215"/></g>
+
+          <!-- plate -->
+          <ellipse cx="180" cy="312" rx="150" ry="16" fill="#fff" opacity=".9"/>
+          <ellipse cx="180" cy="308" rx="140" ry="12" fill="#ffe9f2"/>
+
+          <!-- bottom layer -->
+          <rect x="70" y="228" width="220" height="82" rx="14" fill="url(#l3)"/>
+          <path d="M70 242 q14 22 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t22 0 v-14 h-190z" fill="#fff" opacity=".95"/>
+          <circle cx="100" cy="280" r="5" fill="#fff" opacity=".8"/><circle cx="150" cy="290" r="5" fill="#fff" opacity=".8"/>
+          <circle cx="210" cy="282" r="5" fill="#fff" opacity=".8"/><circle cx="256" cy="292" r="5" fill="#fff" opacity=".8"/>
+
+          <!-- middle layer -->
+          <rect x="95" y="162" width="170" height="72" rx="14" fill="url(#l2)"/>
+          <path d="M95 176 q12 20 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t26 0 v-14 h-170z" fill="#ff9ec4"/>
+          <g fill="#ff6fa3"><circle cx="130" cy="210" r="5"/><circle cx="180" cy="216" r="5"/><circle cx="230" cy="210" r="5"/></g>
+
+          <!-- top layer -->
+          <rect x="120" y="108" width="120" height="62" rx="14" fill="url(#l1)"/>
+          <path d="M120 122 q10 18 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 v-14 h-120z" fill="#fff"/>
+          <text x="180" y="156" text-anchor="middle" font-size="22" fill="#fff" font-family="Mali, sans-serif" font-weight="700">พี่ฟ้า 💗</text>
+
+          <!-- candles -->
+          <g>
+            <rect x="145" y="78" width="10" height="34" rx="3" fill="#8fd3ff"/>
+            <rect x="175" y="72" width="10" height="40" rx="3" fill="#ffe27a"/>
+            <rect x="205" y="78" width="10" height="34" rx="3" fill="#b79cff"/>
+            <path class="flame" d="M150 52 q-8 12 0 22 q8 -10 0 -22z" fill="#ffb300"/>
+            <path class="flame" d="M180 46 q-8 12 0 22 q8 -10 0 -22z" fill="#ffb300"/>
+            <path class="flame" d="M210 52 q-8 12 0 22 q8 -10 0 -22z" fill="#ffb300"/>
+            <path d="M150 60 q-3 7 0 12 q3 -5 0 -12z M180 54 q-3 7 0 12 q3 -5 0 -12z M210 60 q-3 7 0 12 q3 -5 0 -12z" fill="#fff4b0"/>
+          </g>
+        </svg>
+      </div>
+      <p class="hint pop" style="--d:2">✨ แตะที่หน้าจอเพื่อจุดพลุ ✨</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" data-night="0">
+    <div class="content">
+      <h1 class="title pop" style="--d:0">มีของขวัญให้พี่ด้วยนะ 🎁</h1>
+      <div class="gift-stage pop" style="--d:1">
+        <div class="gift shake" id="gift" role="button" tabindex="0" aria-label="เปิดของขวัญ">
+          <div class="treasure">💰🪙💎</div>
+          <div class="glow"></div>
+          <div class="lid"><span class="bow">🎀</span></div>
+          <div class="body"></div>
+        </div>
+      </div>
+      <p class="gift-msg pop" style="--d:2" id="giftMsg">แตะที่กล่องของขวัญเพื่อเปิดเลย 👆</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" data-night="0">
+    <div class="content">
+      <div class="letter pop" style="--d:0">
+        <p class="pop" style="--d:1">ไม่รู้ว่าปีต่อ ๆ ไปจะมีเรื่องราวอะไรเกิดขึ้นบ้าง<br>แต่สำหรับวันนี้ ผมอยากให้พี่มีความสุขที่สุด</p>
+        <p class="pop" style="--d:3">ขอให้โลกใจดีกับพี่มาก ๆ<br>และไม่ว่าจะเจออะไร ก็ขอให้ผ่านมันไปได้ด้วยรอยยิ้ม</p>
+        <p class="pop" style="--d:5">ขอบคุณที่เกิดมาให้เราได้รู้จักนะครับ</p>
+        <span class="big pop" style="--d:7">สุขสันต์วันเกิดนะคนเก่ง 💗</span>
+      </div>
+      <div class="balloon-row pop" style="--d:8"><span>🎂</span><span>💖</span><span>🎉</span></div>
+    </div>
+  </section>
+
+</main>
+
+<div id="nav">
+  <div id="dots"></div>
+  <div class="btns">
+    <button id="prev" hidden>‹ ย้อนกลับ</button>
+    <button id="next">ถัดไป ›</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = $('#dots'), next = $('#next'), prev = $('#prev');
+  let cur = 0;
+
+  slides.forEach(() => dots.appendChild(document.createElement('i')));
+
+  function go(n){
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    cur = n;
+    slides.forEach((s, i) => {
+      s.classList.toggle('active', i === n);
+      s.classList.toggle('before', i < n);
+      if (i === n) s.scrollTop = 0;
+    });
+    [...dots.children].forEach((d, i) => d.classList.toggle('on', i === n));
+    document.body.classList.toggle('night', slides[n].dataset.night === '1');
+    prev.hidden = n === 0;
+    next.textContent = n === slides.length - 1 ? 'ดูอีกครั้ง 🔁' : (n === 0 ? 'เริ่มเลย 💌' : 'ถัดไป ›');
+    fxOn = (n === 2);
+    if (fxOn) { autoTimer = 0; }
+  }
+
+  next.addEventListener('click', () => {
+    startMusic();
+    go(cur === slides.length - 1 ? 0 : cur + 1);
+  });
+  prev.addEventListener('click', () => go(cur - 1));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { startMusic(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') go(cur - 1);
+  });
+  // swipe
+  let sx = null, sy = null;
+  document.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+  document.addEventListener('touchend', e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0) { startMusic(); go(cur + 1); } else go(cur - 1);
+    }
+    sx = null;
+  }, {passive:true});
+
+  /* ---------- floating hearts ---------- */
+  const heartBox = $('#hearts'), icons = ['💗','💖','🌸','✨','💕','🌷'];
+  setInterval(() => {
+    if (document.hidden || heartBox.children.length > 22) return;
+    const h = document.createElement('span');
+    h.textContent = icons[Math.floor(Math.random() * icons.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (14 + Math.random() * 20) + 'px';
+    h.style.animationDuration = (8 + Math.random() * 8) + 's';
+    heartBox.appendChild(h);
+    setTimeout(() => h.remove(), 17000);
+  }, 700);
+
+  /* ---------- fireworks ---------- */
+  const cv = $('#fx'), ctx = cv.getContext('2d');
+  let W, H, DPR, fxOn = false, autoTimer = 0, parts = [], rockets = [];
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  addEventListener('resize', resize); resize();
+
+  function burst(x, y){
+    const hue = Math.random() * 360, n = 70 + Math.floor(Math.random() * 40);
+    const heart = Math.random() < .3;
+    for (let i = 0; i < n; i++){
+      let a = (i / n) * Math.PI * 2, sp = 2 + Math.random() * 3.5;
+      let vx = Math.cos(a) * sp, vy = Math.sin(a) * sp;
+      if (heart){
+        const t = a;
+        vx = 16 * Math.pow(Math.sin(t), 3) * .22 * (0.9 + Math.random() * .2);
+        vy = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)) * .22 * (0.9 + Math.random() * .2);
+      }
+      parts.push({x, y, vx, vy, life: 1, decay: .008 + Math.random() * .012,
+        color: `hsl(${hue + Math.random() * 40},100%,${60 + Math.random() * 15}%)`, r: 1.6 + Math.random() * 1.6});
+    }
+  }
+  function launch(tx, ty){
+    rockets.push({x: tx ?? (W * (.15 + Math.random() * .7)), y: H, ty: ty ?? (H * (.12 + Math.random() * .35)), vy: -9 - Math.random() * 3});
+  }
+  document.addEventListener('pointerdown', e => {
+    if (!fxOn || e.target.closest('button')) return;
+    launch(e.clientX, e.clientY);
+  });
+
+  let last = performance.now();
+  function frame(t){
+    const dt = Math.min(2, (t - last) / 16.67); last = t;
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,.22)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+
+    if (fxOn){
+      autoTimer -= dt;
+      if (autoTimer <= 0){ launch(); autoTimer = 28 + Math.random() * 30; }
+    }
+    rockets = rockets.filter(r => {
+      r.y += r.vy * dt; r.vy *= 0.985;
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(r.x, r.y, 2.2, 0, 7); ctx.fill();
+      if (r.y <= r.ty || r.vy > -2){ burst(r.x, r.y); return false; }
+      return true;
+    });
+    parts = parts.filter(p => {
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.vy += .05 * dt; p.vx *= .985; p.vy *= .985;
+      p.life -= p.decay * dt;
+      if (p.life <= 0) return false;
+      ctx.globalAlpha = Math.max(p.life, 0);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+      return true;
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- gift ---------- */
+  const gift = $('#gift'), giftMsg = $('#giftMsg'), rain = $('#rain');
+  let opened = false;
+  const treasures = ['🪙','💰','💵','💎','🪙','🪙','💴','👑','✨'];
+  function makeRain(count){
+    for (let i = 0; i < count; i++){
+      setTimeout(() => {
+        const s = document.createElement('span');
+        s.textContent = treasures[Math.floor(Math.random() * treasures.length)];
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.fontSize = (22 + Math.random() * 26) + 'px';
+        s.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
+        s.style.setProperty('--r', (Math.random() < .5 ? -1 : 1) * (200 + Math.random() * 500) + 'deg');
+        rain.appendChild(s);
+        setTimeout(() => s.remove(), 4800);
+      }, i * 40);
+    }
+  }
+  function openGift(){
+    startMusic();
+    if (!opened){
+      opened = true;
+      gift.classList.remove('shake');
+      gift.classList.add('open');
+      giftMsg.innerHTML = 'ว้าว! เงิน ทอง เต็มกล่องเลย 🤩<br><b>ขอให้รวย ๆ ตลอดไปนะครับพี่ฟ้า</b><br><small style="font-weight:400;opacity:.75">(แตะอีกครั้งเพื่อให้ฝนเงินตกอีก)</small>';
+    }
+    makeRain(70);
+  }
+  gift.addEventListener('click', openGift);
+  gift.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openGift(); } });
+
+  /* ---------- soft romantic music (Web Audio, no files needed) ---------- */
+  let ac = null, master = null, playing = false, started = false, nextBar = 0, timer = null;
+  const musicBtn = $('#music');
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  const chords = [[48,52,55,59],[45,48,52,55],[41,45,48,52],[43,47,50,55]];
+  const melody = [
+    [76,0,79,0,83,0,79,0],
+    [81,0,76,0,72,0,76,0],
+    [77,0,81,0,84,0,81,0],
+    [79,0,74,0,71,0,74,0]
+  ];
+  const arp = [0,1,2,3,2,1,2,3];
+  const EIGHTH = 60 / 66 / 2;
+  let barCount = 0;
+
+  function note(freq, t, dur, vol, type){
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function scheduleBar(t, bar){
+    const c = chords[bar % 4], m = melody[bar % 4];
+    note(mtof(c[0] - 12), t, EIGHTH * 8, 0.16, 'sine');           // soft bass
+    for (let i = 0; i < 8; i++){
+      const tt = t + i * EIGHTH;
+      note(mtof(c[arp[i]] + 12), tt, 1.1, 0.07, 'triangle');       // music-box arpeggio
+      if (m[i]){
+        note(mtof(m[i]), tt, 1.6, 0.09, 'sine');
+        note(mtof(m[i] + 12), tt, 0.8, 0.02, 'sine');
+      }
+    }
+  }
+  function tick(){
+    while (nextBar < ac.currentTime + 1.2){
+      scheduleBar(nextBar, barCount++);
+      nextBar += EIGHTH * 8;
+    }
+  }
+  function startMusic(){
+    if (started){ return; }
+    started = true;
+    try {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+    } catch(e){ return; }
+    master = ac.createGain(); master.gain.value = 0.9;
+    // gentle echo / reverb feel
+    const dly = ac.createDelay(1.0); dly.delayTime.value = 0.38;
+    const fb = ac.createGain(); fb.gain.value = 0.38;
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
+    master.connect(ac.destination);
+    master.connect(dly); dly.connect(lp); lp.connect(fb); fb.connect(dly); lp.connect(ac.destination);
+    ac.resume();
+    nextBar = ac.currentTime + 0.1;
+    tick(); timer = setInterval(tick, 250);
+    playing = true; musicBtn.classList.add('on');
+  }
+  musicBtn.addEventListener('click', () => {
+    if (!started){ startMusic(); return; }
+    playing = !playing;
+    if (playing){ ac.resume(); } else { ac.suspend(); }
+    musicBtn.classList.toggle('on', playing);
+    musicBtn.textContent = playing ? '🎵' : '🔇';
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!ac) return;
+    if (document.hidden) ac.suspend(); else if (playing) ac.resume();
+  });
+
+  go(0);
+})();
+</script>
+</body>
+</html>
