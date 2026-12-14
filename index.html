@@ -100,18 +100,12 @@
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
 
   /* ---------- slide 2 ---------- */
-  .wishes{list-style:none;display:flex;flex-direction:column;gap:12px;width:100%}
-  .wishes li{
-    background:rgba(255,255,255,.85);border-radius:20px;padding:14px 16px;
-    text-align:left;display:flex;gap:12px;align-items:center;
-    box-shadow:0 6px 18px rgba(240,96,154,.18);border:2px dashed var(--pink);
-    font-size:clamp(16px,4.3vw,20px);line-height:1.5;
+  .wish-card{
+    background:rgba(255,255,255,.85);border-radius:26px;padding:24px 20px;width:100%;
+    box-shadow:0 10px 30px rgba(240,96,154,.22);border:3px solid var(--pink);
+    font-size:clamp(18px,4.8vw,23px);line-height:1.9;
   }
-  .wishes li i{
-    font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;
-    background:var(--pink-d);color:#fff;font-weight:700;font-size:18px;
-    display:flex;align-items:center;justify-content:center;
-  }
+  .wish-card p+p{margin-top:16px;padding-top:16px;border-top:2px dotted var(--pink)}
 
   /* ---------- slide 3 ---------- */
   .cake-wrap{width:100%;max-width:440px}
@@ -264,12 +258,10 @@
   <section class="slide" data-night="0">
     <div class="content">
       <h1 class="title pop" style="--d:0">สุขสันต์วันเกิดนะครับ<br>พี่ฟ้า</h1>
-      <ul class="wishes">
-        <li class="pop" style="--d:1"><i>1</i><span>ขอให้สุขภาพพี่แข็งแรงขึ้นทุก ๆ วัน</span></li>
-        <li class="pop" style="--d:2"><i>2</i><span>ขอให้เงินไม่ขาดสาย</span></li>
-        <li class="pop" style="--d:3"><i>3</i><span>ขอให้ทุกคนใจดีกับพี่</span></li>
-        <li class="pop" style="--d:4"><i>4</i><span>ขอให้เรื่องที่เข้ามาในชีวิตพี่ ทำให้พี่ยิ้มมากกว่าร้องไห้</span></li>
-      </ul>
+      <div class="wish-card pop" style="--d:1">
+        <p>ขอให้สุขภาพพี่แข็งแรงขึ้นทุก ๆ วัน<br>ขอให้เงินไม่ขาดสาย<br>ขอให้ทุกคนใจดีกับพี่</p>
+        <p>และขอให้เรื่องที่เข้ามาในชีวิตพี่<br>ทำให้พี่ยิ้มมากกว่าร้องไห้</p>
+      </div>
     </div>
   </section>
 
@@ -563,15 +555,18 @@
   let ac = null, master = null, playing = false, started = false, nextBar = 0, timer = null;
   const musicBtn = $('#music');
   const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
-  const chords = [[48,52,55,59],[45,48,52,55],[41,45,48,52],[43,47,50,55]];
-  const melody = [
-    [76,0,79,0,83,0,79,0],
-    [81,0,76,0,72,0,76,0],
-    [77,0,81,0,84,0,81,0],
-    [79,0,74,0,71,0,74,0]
+  // "Luk Om" intro, exactly as given in the ABC notation: key C, 4/4, 1/4 = 75
+  // melody entries: [MIDI note, length in eighth notes]  (e=E5 76, d=D5 74, c=C5 72, g=G5 79, B=B4 71, A=A4 69)
+  const MELODY = [
+    [[76,1],[74,1],[72,1],[74,1],[76,1],[79,1],[76,2]],   // C
+    [[74,1],[72,1],[71,1],[72,1],[74,1],[79,1],[74,2]],   // Em
+    [[72,1],[71,1],[69,1],[71,1],[72,1],[76,1],[72,2]],   // F
+    [[71,1],[72,1],[74,1],[76,1],[74,4]]                  // G
   ];
-  const arp = [0,1,2,3,2,1,2,3];
-  const EIGHTH = 60 / 66 / 2;
+  // chords: two half-note block chords per bar (C3-E3-G3 / E3-G3-B3 / F3-A3-C4 / G3-B3-D4)
+  const CHORDS = [[48,52,55],[52,55,59],[53,57,60],[55,59,62]];
+  const BPM = 75;
+  const BEAT = 60 / BPM, EIGHTH = BEAT / 2;
   let barCount = 0;
 
   function note(freq, t, dur, vol, type){
@@ -583,17 +578,32 @@
     o.connect(g); g.connect(master);
     o.start(t); o.stop(t + dur + 0.05);
   }
+  // piano-like note: bright attack, long soft decay
+  function piano(midi, t, dur, vol){
+    const f = mtof(midi);
+    const o1 = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
+    o1.type = 'sine'; o2.type = 'triangle';
+    o1.frequency.value = f; o2.frequency.value = f * 2;
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(3500, t); lp.frequency.exponentialRampToValueAtTime(700, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(vol * 0.35, t + 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    const mix = ac.createGain(); mix.gain.value = 0.35;
+    o1.connect(g); o2.connect(mix); mix.connect(g);
+    g.connect(lp); lp.connect(master);
+    o1.start(t); o2.start(t); o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+  }
   function scheduleBar(t, bar){
-    const c = chords[bar % 4], m = melody[bar % 4];
-    note(mtof(c[0] - 12), t, EIGHTH * 8, 0.16, 'sine');           // soft bass
-    for (let i = 0; i < 8; i++){
-      const tt = t + i * EIGHTH;
-      note(mtof(c[arp[i]] + 12), tt, 1.1, 0.07, 'triangle');       // music-box arpeggio
-      if (m[i]){
-        note(mtof(m[i]), tt, 1.6, 0.09, 'sine');
-        note(mtof(m[i] + 12), tt, 0.8, 0.02, 'sine');
-      }
-    }
+    const k = bar % 4;
+    [0, 4].forEach(off => {                                        // block chords on beat 1 and 3
+      CHORDS[k].forEach(n => piano(n, t + off * EIGHTH, 4 * EIGHTH + 0.5, 0.07));
+    });
+    let pos = 0;                                                   // melody, note by note
+    MELODY[k].forEach(([m, len]) => {
+      piano(m, t + pos * EIGHTH, len * EIGHTH + 0.7, 0.17);
+      pos += len;
+    });
   }
   function tick(){
     while (nextBar < ac.currentTime + 1.2){
@@ -609,8 +619,8 @@
     } catch(e){ return; }
     master = ac.createGain(); master.gain.value = 0.9;
     // gentle echo / reverb feel
-    const dly = ac.createDelay(1.0); dly.delayTime.value = 0.38;
-    const fb = ac.createGain(); fb.gain.value = 0.38;
+    const dly = ac.createDelay(1.0); dly.delayTime.value = 0.46;
+    const fb = ac.createGain(); fb.gain.value = 0.42;
     const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
     master.connect(ac.destination);
     master.connect(dly); dly.connect(lp); lp.connect(fb); fb.connect(dly); lp.connect(ac.destination);
