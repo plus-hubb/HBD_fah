@@ -183,18 +183,9 @@
     display:flex;align-items:flex-end;white-space:nowrap;z-index:2;transition:transform .8s cubic-bezier(.2,1.6,.4,1) .3s;
     filter:drop-shadow(0 0 12px rgba(255,200,61,.9));
   }
-  .treasure>*{margin:0 -4px}
-  .coin{
-    display:block;width:34px;height:34px;border-radius:50%;flex:none;
-    background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc83d 55%,#d99a00);
-    border:3px solid #e0a100;box-shadow:inset 0 0 0 4px rgba(255,255,255,.25);
-  }
-  .coin.big{width:46px;height:46px}
-  .bill{
-    display:block;position:relative;width:56px;height:30px;border-radius:5px;flex:none;
-    background:linear-gradient(135deg,#9fe6ae,#4fbf73);border:2px solid #2f9a55;
-  }
-  .bill::after{content:"";position:absolute;left:50%;top:50%;width:40%;height:50%;border-radius:50%;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.7)}
+  .treasure>*{margin:0 -8px}
+  .item{display:block;width:42px;height:42px;flex:none;overflow:visible}
+  .item.big{width:60px;height:60px}
   .gift.open .treasure{transform:translateX(-50%) scale(1)}
   #rain{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
   #rain span{position:absolute;top:-60px;animation:fall linear forwards;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
@@ -294,6 +285,54 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-mango" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset=".6" stop-color="#ffa51f"/><stop offset="1" stop-color="#f26b21"/></linearGradient>
+    <radialGradient id="g-orange" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffc04d"/><stop offset=".55" stop-color="#ff8a00"/><stop offset="1" stop-color="#e86100"/></radialGradient>
+    <linearGradient id="g-tea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4eba5"/><stop offset=".5" stop-color="#8cc152"/><stop offset="1" stop-color="#5e9e2e"/></linearGradient>
+  </defs>
+  <!-- mango -->
+  <symbol id="i-mango" viewBox="0 0 48 48">
+    <path d="M9 27C7 15 19 7 31 9C42 11 45 25 37 36C29 45 11 42 9 27Z" fill="url(#g-mango)"/>
+    <path d="M31 9C36 10 40 14 42 19C38 14 34 12 28 12Z" fill="#ff6f3c" opacity=".5"/>
+    <path d="M15 19C17 15 21 13 25 13" stroke="#fff6c0" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".8"/>
+    <path d="M24 9C23 5 25 3 28 3" stroke="#6b4423" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <path d="M27 8C31 3 38 3 41 6C37 9 31 10 27 8Z" fill="#4caf50"/>
+  </symbol>
+  <!-- orange -->
+  <symbol id="i-orange" viewBox="0 0 48 48">
+    <circle cx="24" cy="27" r="17" fill="url(#g-orange)"/>
+    <path d="M13 20C15 15 19 12 24 12" stroke="#ffe0a0" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".85"/>
+    <circle cx="24" cy="11" r="2" fill="#5a3a1a"/>
+    <path d="M24 11C26 5 33 4 37 7C33 11 28 12 24 11Z" fill="#4caf50"/>
+  </symbol>
+  <!-- mala tang bowl -->
+  <symbol id="i-mala" viewBox="0 0 48 48">
+    <g stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".75">
+      <path d="M16 3C14 6 18 8 16 12"/><path d="M26 2C24 5 28 7 26 11"/><path d="M36 3C34 6 38 8 36 12"/>
+    </g>
+    <ellipse cx="24" cy="25" rx="19" ry="5" fill="#8a1c1c"/>
+    <circle cx="15" cy="23" r="6" fill="#f7f3e8"/>
+    <circle cx="27" cy="21" r="6.5" fill="#8d5a2b"/><path d="M22 19C24 16.5 28 16.5 30 18" stroke="#c28a50" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <circle cx="35" cy="24" r="5" fill="#5cb85c"/>
+    <path d="M9 25C16 18 22 27 30 22S40 24 40 24" stroke="#f4d58d" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path d="M5 25H43C43 37 35 44 24 44C13 44 5 37 5 25Z" fill="#d94b3d"/>
+    <rect x="4" y="23.5" width="40" height="3.2" rx="1.6" fill="#f2a53a"/>
+    <path d="M10 33H38" stroke="#ffd08a" stroke-width="1.6" opacity=".7" stroke-linecap="round"/>
+    <rect x="17" y="43" width="14" height="3" rx="1.5" fill="#a83227"/>
+  </symbol>
+  <!-- green tea cup -->
+  <symbol id="i-tea" viewBox="0 0 48 48">
+    <path d="M27 11L32 2" stroke="#ff6b81" stroke-width="3" stroke-linecap="round"/>
+    <path d="M12 17C12 8 36 8 36 17Z" fill="#e9f7ef" stroke="#cfe8d8" stroke-width="1"/>
+    <rect x="10" y="16" width="28" height="3" rx="1.5" fill="#cfe8d8"/>
+    <path d="M12 19H36L33 44H15Z" fill="url(#g-tea)"/>
+    <rect x="19" y="22" width="6" height="6" rx="1.2" fill="#fff" opacity=".4" transform="rotate(-12 22 25)"/>
+    <rect x="26" y="25" width="5" height="5" rx="1.2" fill="#fff" opacity=".35" transform="rotate(14 28 27)"/>
+    <g fill="#3b2a20"><circle cx="19" cy="40" r="2"/><circle cx="24" cy="41" r="2"/><circle cx="29" cy="40" r="2"/><circle cx="22" cy="37" r="2"/><circle cx="27" cy="37.5" r="2"/></g>
+    <path d="M16 22L18 36" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  </symbol>
+</svg>
 <div id="skywrap"><canvas id="sky"></canvas><div id="glows"></div></div>
 <svg id="village" viewBox="0 0 1000 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <path d="M0 250 C150 200 300 232 450 212 C600 190 800 240 1000 200 L1000 380 L0 380Z" fill="#1c4a8a" opacity=".85"/>
@@ -450,7 +489,7 @@
       <h1 class="title pop" style="--d:0">มีของขวัญด้วยนะ</h1>
       <div class="gift-stage pop" style="--d:1">
         <div class="gift shake" id="gift" role="button" tabindex="0" aria-label="เปิดของขวัญ">
-          <div class="treasure"><b class="coin"></b><b class="bill"></b><b class="coin big"></b><b class="bill"></b><b class="coin"></b></div>
+          <div class="treasure"><svg class="item"><use href="#i-orange"/></svg><svg class="item"><use href="#i-tea"/></svg><svg class="item big"><use href="#i-mala"/></svg><svg class="item"><use href="#i-mango"/></svg><svg class="item"><use href="#i-orange"/></svg></div>
           <div class="glow"></div>
           <div class="lid"><span class="bow"><i></i></span></div>
           <div class="body"></div>
@@ -718,14 +757,14 @@
   /* ---------- gift ---------- */
   const gift = $('#gift'), giftMsg = $('#giftMsg'), rain = $('#rain');
   let opened = false;
+  const FRUITS = ['i-mango', 'i-orange', 'i-mala', 'i-tea'];   // mango, orange, mala tang, green tea
   function makeRain(count){
     for (let i = 0; i < count; i++){
       setTimeout(() => {
         const s = document.createElement('span');
-        const isBill = Math.random() < .3, sz = 20 + Math.random() * 20;
-        s.className = isBill ? 'bill' : 'coin';
-        s.style.width = (isBill ? sz * 1.7 : sz) + 'px';
-        s.style.height = (isBill ? sz * .9 : sz) + 'px';
+        const sz = 30 + Math.random() * 26;
+        s.style.width = s.style.height = sz + 'px';
+        s.innerHTML = '<svg class="item" style="width:100%;height:100%"><use href="#' + FRUITS[Math.floor(Math.random() * FRUITS.length)] + '"/></svg>';
         s.style.left = Math.random() * 100 + 'vw';
         s.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
         s.style.setProperty('--r', (Math.random() < .5 ? -1 : 1) * (200 + Math.random() * 500) + 'deg');
@@ -740,9 +779,9 @@
       opened = true;
       gift.classList.remove('shake');
       gift.classList.add('open');
-      giftMsg.innerHTML = 'ว้าว! เงิน ทอง เต็มกล่องเลย<br><b>ขอให้รวย ๆ ตลอดไปนะครับพี่ฟ้า</b><br><small style="font-weight:400;opacity:.75">(แตะอีกครั้งเพื่อให้ฝนเงินตกอีก)</small>';
+      giftMsg.textContent = '';
     }
-    makeRain(70);
+    makeRain(50);
   }
   gift.addEventListener('click', openGift);
   gift.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openGift(); } });
