@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Happy Birthday พี่ฟ้า 🎂</title>
+<title>Happy Birthday พี่ฟ้า</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
@@ -81,10 +81,22 @@
   .date-card .day{font-size:clamp(76px,22vw,120px);font-weight:700;color:var(--pink-d);line-height:1}
   .date-card .month{font-size:clamp(22px,6vw,32px);font-weight:700}
   .date-card .th{font-size:14px;opacity:.7;margin-top:4px}
-  .balloon-row{font-size:clamp(34px,10vw,52px);display:flex;gap:10px}
-  .balloon-row span{display:inline-block;animation:bob 3s ease-in-out infinite}
-  .balloon-row span:nth-child(2){animation-delay:.5s}
-  .balloon-row span:nth-child(3){animation-delay:1s}
+  .balloon-row{display:flex;gap:22px;align-items:flex-start;margin-bottom:6px}
+  .balloon-row.hearts{margin-bottom:0}
+  .balloon-row>*{display:block;animation:bob 3s ease-in-out infinite}
+  .balloon-row>*:nth-child(2){animation-delay:.5s}
+  .balloon-row>*:nth-child(3){animation-delay:1s}
+  .balloon{
+    position:relative;width:38px;height:48px;border-radius:50% 50% 48% 48%;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75),transparent 30%),var(--c);
+    box-shadow:inset -4px -6px 10px rgba(0,0,0,.08);
+  }
+  .balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:32px;background:rgba(107,46,91,.35)}
+  .balloon::before{content:"";position:absolute;left:50%;top:97%;width:10px;height:8px;transform:translateX(-50%);background:var(--c);clip-path:polygon(50% 0,0 100%,100% 100%)}
+  .hicon{
+    width:40px;height:36px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C5 15 1 11.5 1 7a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 23 7c0 4.5-4 8-11 14z' fill='%23ff6fa3'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
 
   /* ---------- slide 2 ---------- */
@@ -95,7 +107,11 @@
     box-shadow:0 6px 18px rgba(240,96,154,.18);border:2px dashed var(--pink);
     font-size:clamp(16px,4.3vw,20px);line-height:1.5;
   }
-  .wishes li i{font-style:normal;font-size:30px;flex:none}
+  .wishes li i{
+    font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;
+    background:var(--pink-d);color:#fff;font-weight:700;font-size:18px;
+    display:flex;align-items:center;justify-content:center;
+  }
 
   /* ---------- slide 3 ---------- */
   .cake-wrap{width:100%;max-width:440px}
@@ -135,18 +151,37 @@
     transition:transform .8s cubic-bezier(.3,1.6,.5,1),opacity .8s;z-index:3;
   }
   .gift .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:30px;transform:translateX(-50%);background:linear-gradient(90deg,#ffe27a,#ffc83d,#ffe27a)}
-  .gift .bow{position:absolute;left:50%;top:-34px;transform:translateX(-50%);font-size:46px;line-height:1}
+  .gift .bow{position:absolute;left:50%;top:-30px;width:76px;height:36px;transform:translateX(-50%)}
+  .gift .bow::before,.gift .bow::after{
+    content:"";position:absolute;top:2px;width:34px;height:26px;background:linear-gradient(135deg,#ffe27a,#ffc83d);
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,.08);
+  }
+  .gift .bow::before{left:0;border-radius:18px 4px 18px 4px;transform:rotate(-10deg)}
+  .gift .bow::after{right:0;border-radius:4px 18px 4px 18px;transform:rotate(10deg)}
+  .gift .bow i{position:absolute;left:50%;top:8px;width:16px;height:18px;border-radius:50%;background:#f2a900;transform:translateX(-50%);z-index:1}
   .gift.open .lid{transform:translate(70px,-110px) rotate(28deg);opacity:0}
   .gift.open .glow{opacity:1}
   .gift.open{animation:none}
   .treasure{
     position:absolute;left:50%;bottom:105px;transform:translateX(-50%) scale(0);
-    font-size:46px;white-space:nowrap;z-index:2;transition:transform .8s cubic-bezier(.2,1.6,.4,1) .3s;
+    display:flex;align-items:flex-end;white-space:nowrap;z-index:2;transition:transform .8s cubic-bezier(.2,1.6,.4,1) .3s;
     filter:drop-shadow(0 0 12px rgba(255,200,61,.9));
   }
+  .treasure>*{margin:0 -4px}
+  .coin{
+    display:block;width:34px;height:34px;border-radius:50%;flex:none;
+    background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc83d 55%,#d99a00);
+    border:3px solid #e0a100;box-shadow:inset 0 0 0 4px rgba(255,255,255,.25);
+  }
+  .coin.big{width:46px;height:46px}
+  .bill{
+    display:block;position:relative;width:56px;height:30px;border-radius:5px;flex:none;
+    background:linear-gradient(135deg,#9fe6ae,#4fbf73);border:2px solid #2f9a55;
+  }
+  .bill::after{content:"";position:absolute;left:50%;top:50%;width:40%;height:50%;border-radius:50%;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.7)}
   .gift.open .treasure{transform:translateX(-50%) scale(1)}
   #rain{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-  #rain span{position:absolute;top:-50px;animation:fall linear forwards;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+  #rain span{position:absolute;top:-60px;animation:fall linear forwards;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
   @keyframes fall{
     to{transform:translateY(112vh) rotate(var(--r,360deg))}
   }
@@ -187,6 +222,9 @@
     width:48px;height:48px;padding:0;font-size:22px;background:rgba(255,255,255,.9);
     box-shadow:0 4px 14px rgba(0,0,0,.15);
   }
+  #music svg{display:block;margin:auto}
+  #music .slash{display:none}
+  #music.muted .slash{display:block}
   #music.on{animation:spin 6s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -204,33 +242,33 @@
 <div id="hearts"></div>
 <canvas id="fx"></canvas>
 <div id="rain"></div>
-<button id="music" aria-label="เปิด/ปิดเพลง" title="เปิด/ปิดเพลง">🎵</button>
+<button id="music" aria-label="เปิด/ปิดเพลง" title="เปิด/ปิดเพลง"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#f0609a" d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7h6V3z"/><line class="slash" x1="3" y1="3" x2="21" y2="21" stroke="#6b2e5b" stroke-width="2.5" stroke-linecap="round"/></svg></button>
 
 <main id="stage">
 
   <!-- 1 -->
   <section class="slide active" data-night="0">
     <div class="content">
-      <div class="balloon-row pop" style="--d:0"><span>🎈</span><span>🎀</span><span>🎈</span></div>
+      <div class="balloon-row pop" style="--d:0"><span class="balloon" style="--c:#ff8fb8"></span><span class="balloon" style="--c:#8fd3ff"></span><span class="balloon" style="--c:#ffd666"></span></div>
       <div class="date-card pop" style="--d:1">
         <div class="lead">วันนี้เป็นวันที่</div>
         <div class="day">15</div>
         <div class="month">ธันวาคม 2026</div>
         <div class="th">(15/12/2569)</div>
       </div>
-      <p class="sub pop" style="--d:2">มีอะไรพิเศษรออยู่นะ… 💌<br>กดปุ่มด้านล่างเพื่อไปต่อเลย</p>
+      <p class="sub pop" style="--d:2">มีอะไรพิเศษรออยู่นะ…<br>กดปุ่มด้านล่างเพื่อไปต่อเลย</p>
     </div>
   </section>
 
   <!-- 2 -->
   <section class="slide" data-night="0">
     <div class="content">
-      <h1 class="title pop" style="--d:0">สุขสันต์วันเกิดนะครับ<br>พี่ฟ้า 🎉</h1>
+      <h1 class="title pop" style="--d:0">สุขสันต์วันเกิดนะครับ<br>พี่ฟ้า</h1>
       <ul class="wishes">
-        <li class="pop" style="--d:1"><i>💪</i><span>ขอให้สุขภาพพี่แข็งแรงขึ้นทุก ๆ วัน</span></li>
-        <li class="pop" style="--d:2"><i>💰</i><span>ขอให้เงินไม่ขาดสาย</span></li>
-        <li class="pop" style="--d:3"><i>🤗</i><span>ขอให้ทุกคนใจดีกับพี่</span></li>
-        <li class="pop" style="--d:4"><i>😊</i><span>ขอให้เรื่องที่เข้ามาในชีวิตพี่ ทำให้พี่ยิ้มมากกว่าร้องไห้</span></li>
+        <li class="pop" style="--d:1"><i>1</i><span>ขอให้สุขภาพพี่แข็งแรงขึ้นทุก ๆ วัน</span></li>
+        <li class="pop" style="--d:2"><i>2</i><span>ขอให้เงินไม่ขาดสาย</span></li>
+        <li class="pop" style="--d:3"><i>3</i><span>ขอให้ทุกคนใจดีกับพี่</span></li>
+        <li class="pop" style="--d:4"><i>4</i><span>ขอให้เรื่องที่เข้ามาในชีวิตพี่ ทำให้พี่ยิ้มมากกว่าร้องไห้</span></li>
       </ul>
     </div>
   </section>
@@ -238,7 +276,7 @@
   <!-- 3 -->
   <section class="slide" data-night="1" id="cakeSlide">
     <div class="content">
-      <h1 class="title pop" style="--d:0">Happy Birthday! 🎂</h1>
+      <h1 class="title pop" style="--d:0">Happy Birthday!</h1>
       <div class="cake-wrap pop" style="--d:1">
         <svg viewBox="0 0 360 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="เค้กวันเกิดและดอกไม้">
           <defs>
@@ -303,7 +341,7 @@
           <!-- top layer -->
           <rect x="120" y="108" width="120" height="62" rx="14" fill="url(#l1)"/>
           <path d="M120 122 q10 18 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 v-14 h-120z" fill="#fff"/>
-          <text x="180" y="156" text-anchor="middle" font-size="22" fill="#fff" font-family="Mali, sans-serif" font-weight="700">พี่ฟ้า 💗</text>
+          <text x="180" y="156" text-anchor="middle" font-size="22" fill="#fff" font-family="Mali, sans-serif" font-weight="700">พี่ฟ้า</text>
 
           <!-- candles -->
           <g>
@@ -317,23 +355,23 @@
           </g>
         </svg>
       </div>
-      <p class="hint pop" style="--d:2">✨ แตะที่หน้าจอเพื่อจุดพลุ ✨</p>
+      <p class="hint pop" style="--d:2">แตะที่หน้าจอเพื่อจุดพลุ</p>
     </div>
   </section>
 
   <!-- 4 -->
   <section class="slide" data-night="0">
     <div class="content">
-      <h1 class="title pop" style="--d:0">มีของขวัญให้พี่ด้วยนะ 🎁</h1>
+      <h1 class="title pop" style="--d:0">มีของขวัญให้พี่ด้วยนะ</h1>
       <div class="gift-stage pop" style="--d:1">
         <div class="gift shake" id="gift" role="button" tabindex="0" aria-label="เปิดของขวัญ">
-          <div class="treasure">💰🪙💎</div>
+          <div class="treasure"><b class="coin"></b><b class="bill"></b><b class="coin big"></b><b class="bill"></b><b class="coin"></b></div>
           <div class="glow"></div>
-          <div class="lid"><span class="bow">🎀</span></div>
+          <div class="lid"><span class="bow"><i></i></span></div>
           <div class="body"></div>
         </div>
       </div>
-      <p class="gift-msg pop" style="--d:2" id="giftMsg">แตะที่กล่องของขวัญเพื่อเปิดเลย 👆</p>
+      <p class="gift-msg pop" style="--d:2" id="giftMsg">แตะที่กล่องของขวัญเพื่อเปิดเลย</p>
     </div>
   </section>
 
@@ -344,9 +382,9 @@
         <p class="pop" style="--d:1">ไม่รู้ว่าปีต่อ ๆ ไปจะมีเรื่องราวอะไรเกิดขึ้นบ้าง<br>แต่สำหรับวันนี้ ผมอยากให้พี่มีความสุขที่สุด</p>
         <p class="pop" style="--d:3">ขอให้โลกใจดีกับพี่มาก ๆ<br>และไม่ว่าจะเจออะไร ก็ขอให้ผ่านมันไปได้ด้วยรอยยิ้ม</p>
         <p class="pop" style="--d:5">ขอบคุณที่เกิดมาให้เราได้รู้จักนะครับ</p>
-        <span class="big pop" style="--d:7">สุขสันต์วันเกิดนะคนเก่ง 💗</span>
+        <span class="big pop" style="--d:7">สุขสันต์วันเกิดนะคนเก่ง</span>
       </div>
-      <div class="balloon-row pop" style="--d:8"><span>🎂</span><span>💖</span><span>🎉</span></div>
+      <div class="balloon-row hearts pop" style="--d:8"><span class="hicon"></span><span class="hicon"></span><span class="hicon"></span></div>
     </div>
   </section>
 
@@ -380,7 +418,7 @@
     [...dots.children].forEach((d, i) => d.classList.toggle('on', i === n));
     document.body.classList.toggle('night', slides[n].dataset.night === '1');
     prev.hidden = n === 0;
-    next.textContent = n === slides.length - 1 ? 'ดูอีกครั้ง 🔁' : (n === 0 ? 'เริ่มเลย 💌' : 'ถัดไป ›');
+    next.textContent = n === slides.length - 1 ? 'ดูอีกครั้ง' : (n === 0 ? 'เริ่มเลย' : 'ถัดไป ›');
     fxOn = (n === 2);
     if (fxOn) { autoTimer = 0; }
   }
@@ -407,13 +445,16 @@
   }, {passive:true});
 
   /* ---------- floating hearts ---------- */
-  const heartBox = $('#hearts'), icons = ['💗','💖','🌸','✨','💕','🌷'];
+  const heartBox = $('#hearts'), heartColors = ['#ff8fb8','#ff6fa3','#ffb3cf','#d9a8ff','#ffd0e0'];
+  const heartURI = c => 'url("data:image/svg+xml,' + encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'><path d='M12 21C5 15 1 11.5 1 7a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 23 7c0 4.5-4 8-11 14z' fill='${c}'/></svg>`) + '")';
   setInterval(() => {
     if (document.hidden || heartBox.children.length > 22) return;
     const h = document.createElement('span');
-    h.textContent = icons[Math.floor(Math.random() * icons.length)];
+    const sz = 14 + Math.random() * 18;
+    h.style.width = sz + 'px'; h.style.height = (sz * .92) + 'px';
+    h.style.background = heartURI(heartColors[Math.floor(Math.random() * heartColors.length)]) + ' center/contain no-repeat';
     h.style.left = Math.random() * 100 + 'vw';
-    h.style.fontSize = (14 + Math.random() * 20) + 'px';
     h.style.animationDuration = (8 + Math.random() * 8) + 's';
     heartBox.appendChild(h);
     setTimeout(() => h.remove(), 17000);
@@ -489,14 +530,15 @@
   /* ---------- gift ---------- */
   const gift = $('#gift'), giftMsg = $('#giftMsg'), rain = $('#rain');
   let opened = false;
-  const treasures = ['🪙','💰','💵','💎','🪙','🪙','💴','👑','✨'];
   function makeRain(count){
     for (let i = 0; i < count; i++){
       setTimeout(() => {
         const s = document.createElement('span');
-        s.textContent = treasures[Math.floor(Math.random() * treasures.length)];
+        const isBill = Math.random() < .3, sz = 20 + Math.random() * 20;
+        s.className = isBill ? 'bill' : 'coin';
+        s.style.width = (isBill ? sz * 1.7 : sz) + 'px';
+        s.style.height = (isBill ? sz * .9 : sz) + 'px';
         s.style.left = Math.random() * 100 + 'vw';
-        s.style.fontSize = (22 + Math.random() * 26) + 'px';
         s.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
         s.style.setProperty('--r', (Math.random() < .5 ? -1 : 1) * (200 + Math.random() * 500) + 'deg');
         rain.appendChild(s);
@@ -510,7 +552,7 @@
       opened = true;
       gift.classList.remove('shake');
       gift.classList.add('open');
-      giftMsg.innerHTML = 'ว้าว! เงิน ทอง เต็มกล่องเลย 🤩<br><b>ขอให้รวย ๆ ตลอดไปนะครับพี่ฟ้า</b><br><small style="font-weight:400;opacity:.75">(แตะอีกครั้งเพื่อให้ฝนเงินตกอีก)</small>';
+      giftMsg.innerHTML = 'ว้าว! เงิน ทอง เต็มกล่องเลย<br><b>ขอให้รวย ๆ ตลอดไปนะครับพี่ฟ้า</b><br><small style="font-weight:400;opacity:.75">(แตะอีกครั้งเพื่อให้ฝนเงินตกอีก)</small>';
     }
     makeRain(70);
   }
@@ -582,7 +624,7 @@
     playing = !playing;
     if (playing){ ac.resume(); } else { ac.suspend(); }
     musicBtn.classList.toggle('on', playing);
-    musicBtn.textContent = playing ? '🎵' : '🔇';
+    musicBtn.classList.toggle('muted', !playing);
   });
   document.addEventListener('visibilitychange', () => {
     if (!ac) return;
