@@ -551,94 +551,29 @@
   gift.addEventListener('click', openGift);
   gift.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openGift(); } });
 
-  /* ---------- soft romantic music (Web Audio, no files needed) ---------- */
-  let ac = null, master = null, playing = false, started = false, nextBar = 0, timer = null;
+  /* ---------- music: intro.wav (song intro only), looped ---------- */
   const musicBtn = $('#music');
-  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
-  // "Luk Om" intro, exactly as given in the ABC notation: key C, 4/4, 1/4 = 75
-  // melody entries: [MIDI note, length in eighth notes]  (e=E5 76, d=D5 74, c=C5 72, g=G5 79, B=B4 71, A=A4 69)
-  const MELODY = [
-    [[76,1],[74,1],[72,1],[74,1],[76,1],[79,1],[76,2]],   // C
-    [[74,1],[72,1],[71,1],[72,1],[74,1],[79,1],[74,2]],   // Em
-    [[72,1],[71,1],[69,1],[71,1],[72,1],[76,1],[72,2]],   // F
-    [[71,1],[72,1],[74,1],[76,1],[74,4]]                  // G
-  ];
-  // chords: two half-note block chords per bar (C3-E3-G3 / E3-G3-B3 / F3-A3-C4 / G3-B3-D4)
-  const CHORDS = [[48,52,55],[52,55,59],[53,57,60],[55,59,62]];
-  const BPM = 75;
-  const BEAT = 60 / BPM, EIGHTH = BEAT / 2;
-  let barCount = 0;
+  const audio = new Audio('intro.wav');
+  audio.loop = true; audio.preload = 'auto'; audio.volume = 0.8;
+  let playing = false, started = false;
 
-  function note(freq, t, dur, vol, type){
-    const o = ac.createOscillator(), g = ac.createGain();
-    o.type = type; o.frequency.value = freq;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(master);
-    o.start(t); o.stop(t + dur + 0.05);
-  }
-  // piano-like note: bright attack, long soft decay
-  function piano(midi, t, dur, vol){
-    const f = mtof(midi);
-    const o1 = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
-    o1.type = 'sine'; o2.type = 'triangle';
-    o1.frequency.value = f; o2.frequency.value = f * 2;
-    lp.type = 'lowpass'; lp.frequency.setValueAtTime(3500, t); lp.frequency.exponentialRampToValueAtTime(700, t + dur);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
-    g.gain.exponentialRampToValueAtTime(vol * 0.35, t + 0.35);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    const mix = ac.createGain(); mix.gain.value = 0.35;
-    o1.connect(g); o2.connect(mix); mix.connect(g);
-    g.connect(lp); lp.connect(master);
-    o1.start(t); o2.start(t); o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
-  }
-  function scheduleBar(t, bar){
-    const k = bar % 4;
-    [0, 4].forEach(off => {                                        // block chords on beat 1 and 3
-      CHORDS[k].forEach(n => piano(n, t + off * EIGHTH, 4 * EIGHTH + 0.5, 0.07));
-    });
-    let pos = 0;                                                   // melody, note by note
-    MELODY[k].forEach(([m, len]) => {
-      piano(m, t + pos * EIGHTH, len * EIGHTH + 0.7, 0.17);
-      pos += len;
-    });
-  }
-  function tick(){
-    while (nextBar < ac.currentTime + 1.2){
-      scheduleBar(nextBar, barCount++);
-      nextBar += EIGHTH * 8;
-    }
-  }
   function startMusic(){
-    if (started){ return; }
+    if (started) return;
     started = true;
-    try {
-      ac = new (window.AudioContext || window.webkitAudioContext)();
-    } catch(e){ return; }
-    master = ac.createGain(); master.gain.value = 0.9;
-    // gentle echo / reverb feel
-    const dly = ac.createDelay(1.0); dly.delayTime.value = 0.46;
-    const fb = ac.createGain(); fb.gain.value = 0.42;
-    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
-    master.connect(ac.destination);
-    master.connect(dly); dly.connect(lp); lp.connect(fb); fb.connect(dly); lp.connect(ac.destination);
-    ac.resume();
-    nextBar = ac.currentTime + 0.1;
-    tick(); timer = setInterval(tick, 250);
-    playing = true; musicBtn.classList.add('on');
+    audio.play().then(() => {
+      playing = true; musicBtn.classList.add('on'); musicBtn.classList.remove('muted');
+    }).catch(() => { started = false; });      // blocked by the browser: try again on the next tap
   }
   musicBtn.addEventListener('click', () => {
     if (!started){ startMusic(); return; }
     playing = !playing;
-    if (playing){ ac.resume(); } else { ac.suspend(); }
+    if (playing) audio.play().catch(() => {}); else audio.pause();
     musicBtn.classList.toggle('on', playing);
     musicBtn.classList.toggle('muted', !playing);
   });
   document.addEventListener('visibilitychange', () => {
-    if (!ac) return;
-    if (document.hidden) ac.suspend(); else if (playing) ac.resume();
+    if (!started) return;
+    if (document.hidden) audio.pause(); else if (playing) audio.play().catch(() => {});
   });
 
   go(0);
